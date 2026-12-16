@@ -14,7 +14,7 @@ Use it for listing monitoring, price benchmarks, stock sourcing or market analyt
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [OfferUp Search API](#offerup-search-api) | `/v2/offerup/search` | 1 | List OfferUp classifieds for a keyword or a search URL, with price and location. |
+| [OfferUp Search API](#offerup-search-api) | `/v2/offerup/search` | 100 | List OfferUp classifieds for a keyword or a search URL, with price and location. |
 
 ## Table of contents
 
@@ -46,7 +46,7 @@ pip install requests        # Python
 
 List OfferUp classifieds for a keyword or a search URL, with price and location.
 
-`GET | POST https://api.piloterr.com/v2/offerup/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/offerup/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -211,7 +211,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/offerup/search` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/offerup/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the OfferUp API return?
 
