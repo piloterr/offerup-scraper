@@ -1,20 +1,20 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="OfferUp Scraper API by Piloterr – scrape OfferUp data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=offerup-scraper"><img src="images/banner.png" alt="OfferUp Scraper API by Piloterr – scrape OfferUp data as JSON" width="100%"></a>
 </p>
 
 # OfferUp Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=offerup-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr OfferUp Scraper API** lets you extract public data from OfferUp as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **OfferUp Search API** — List OfferUp classifieds for a keyword or a search URL, with price and location.
+- **OfferUp Search API** — Search OfferUp classifieds by keyword or search URL, with title, price, location, photo and listing link.
 
 Use it for listing monitoring, price benchmarks, stock sourcing or market analytics on second-hand and vehicle marketplaces.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [OfferUp Search API](#offerup-search-api) | `/v2/offerup/search` | 100 | List OfferUp classifieds for a keyword or a search URL, with price and location. |
+| [OfferUp Search API](#offerup-search-api) | `/v2/offerup/search` | 100 | Search OfferUp classifieds by keyword or search URL, with title, price, location, photo and listing link. |
 
 ## Table of contents
 
@@ -30,7 +30,7 @@ Use it for listing monitoring, price benchmarks, stock sourcing or market analyt
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=offerup-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -44,7 +44,7 @@ pip install requests        # Python
 
 ## OfferUp Search API
 
-List OfferUp classifieds for a keyword or a search URL, with price and location.
+Search OfferUp classifieds by keyword or search URL, with title, price, location, photo and listing link.
 
 `GET | POST https://api.piloterr.com/v2/offerup/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -52,7 +52,7 @@ List OfferUp classifieds for a keyword or a search URL, with price and location.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Keyword or an OfferUp search URL. |
+| `query` | string | ✅ | A keyword, or the URL of an OfferUp search page. |
 
 ### Python example
 
@@ -154,7 +154,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Listings of the search: id, name, url, price, price_display, location and image. |
 | `results[].id` | string |  |
 | `results[].url` | string |  |
 | `results[].name` | string |  |
@@ -162,7 +162,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].price` | integer |  |
 | `results[].location` | string |  |
 | `results[].price_display` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page (1), per_page (listings returned), total_results, total_pages and next, the last three being null. |
 | `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -196,7 +196,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — OfferUp plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — OfferUp plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=offerup-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -212,7 +212,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/offerup/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/offerup/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=offerup-scraper) for plans.
 
 ### What data does the OfferUp API return?
 
@@ -240,31 +240,31 @@ Use Piloterr from your own language with a typed client:
 
 ## Related scrapers
 
+- [Agriaffaires Scraper API](https://github.com/piloterr/agriaffaires-scraper)
+- [AllKeyShop Scraper API](https://github.com/piloterr/allkeyshop-scraper)
+- [Amber Scraper API](https://github.com/piloterr/amberstudent-scraper)
 - [Aqar Scraper API](https://github.com/piloterr/aqar-scraper)
-- [Automobile.tn Scraper API](https://github.com/piloterr/automobiletn-scraper)
-- [Autoplius Scraper API](https://github.com/piloterr/autoplius-scraper)
-- [AutoScout24 Scraper API](https://github.com/piloterr/autoscout24-scraper)
-- [Autotalli Scraper API](https://github.com/piloterr/autotalli-scraper)
-- [Autotrader Scraper API](https://github.com/piloterr/autotrader-scraper)
+- [Arabam Scraper API](https://github.com/piloterr/arabam-scraper)
+- [Artnet Scraper API](https://github.com/piloterr/artnet-scraper)
 - [All Piloterr scrapers on GitHub](https://github.com/piloterr)
 
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=offerup-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=offerup-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=offerup-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=offerup-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>OfferUp is a trademark of its respective owner. This repository is not affiliated with or endorsed by OfferUp. Examples are released under the MIT license.</sub>
